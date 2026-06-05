@@ -46,6 +46,9 @@ const ball = {
 // --- Bloques ---
 let blocks = [];
 
+// --- Explosiones activas (visual, sin colisión) ---
+let explosions = [];
+
 function buildBlocks() {
   blocks = [];
   for ( let row = 0; row < ROWS; row++ ) {
@@ -96,6 +99,7 @@ function resetGame() {
   ball.vx = 0;
   ball.vy = 0;
   buildBlocks();
+  explosions = [];
 }
 
 // Click/espacio: reinicia si terminó, si no lanza la bola

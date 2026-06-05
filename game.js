@@ -247,8 +247,13 @@ function drawHUD() {
   ctx.textAlign = 'left';
   ctx.fillText( 'Score: ' + game.score, 12, 12 );
 
-  ctx.textAlign = 'right';
-  ctx.fillText( 'Vidas: ' + game.lives, W - 12, 12 );
+  // Vidas como sprites de bola, alineadas a la derecha
+  const ICON = 18;
+  const ICON_GAP = 6;
+  for ( let i = 0; i < game.lives; i++ ) {
+    const x = W - 12 - ( i + 1 ) * ICON - i * ICON_GAP;
+    drawSprite( ctx, 'ball', x, 12, ICON, ICON );
+  }
 }
 
 function loop() {

@@ -118,6 +118,15 @@ function update() {
   ball.x += ball.vx;
   ball.y += ball.vy;
 
+  // Bola perdida por abajo
+  if ( ball.y > H ) {
+    game.lives -= 1;
+    ball.stuck = true;
+    ball.vx = 0;
+    ball.vy = 0;
+    return;
+  }
+
   // Rebote paredes laterales
   if ( ball.x <= 0 ) {
     ball.x = 0;

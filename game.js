@@ -77,9 +77,22 @@ canvas.addEventListener( 'mousemove', ( e ) => {
   clampPaddle();
 } );
 
+const BALL_SPEED = 5;
+
+function launchBall() {
+  if ( !ball.stuck ) return;
+  ball.stuck = false;
+  ball.vx = 3;
+  ball.vy = -BALL_SPEED;
+  game.state = 'playing';
+}
+
+canvas.addEventListener( 'mousedown', launchBall );
+
 window.addEventListener( 'keydown', ( e ) => {
   if ( e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ) keys.left = true;
   if ( e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ) keys.right = true;
+  if ( e.key === ' ' ) { e.preventDefault(); launchBall(); }
 } );
 
 window.addEventListener( 'keyup', ( e ) => {
@@ -93,6 +106,32 @@ function update() {
   if ( keys.left ) paddle.x -= paddle.speed;
   if ( keys.right ) paddle.x += paddle.speed;
   clampPaddle();
+
+  // Bola pegada sigue al paddle
+  if ( ball.stuck ) {
+    ball.x = paddle.x + paddle.w / 2 - ball.w / 2;
+    ball.y = paddle.y - ball.h;
+    return;
+  }
+
+  // Movimiento
+  ball.x += ball.vx;
+  ball.y += ball.vy;
+
+  // Rebote paredes laterales
+  if ( ball.x <= 0 ) {
+    ball.x = 0;
+    ball.vx = -ball.vx;
+  }
+  if ( ball.x + ball.w >= W ) {
+    ball.x = W - ball.w;
+    ball.vx = -ball.vx;
+  }
+  // Rebote techo
+  if ( ball.y <= 0 ) {
+    ball.y = 0;
+    ball.vy = -ball.vy;
+  }
 }
 
 function draw() {

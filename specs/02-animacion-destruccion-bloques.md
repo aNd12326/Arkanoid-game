@@ -1,6 +1,6 @@
 # Spec 02 — Animación de destrucción de bloques
 
-- **Estado:** aprovado
+- **Estado:** Implementado
 - **Dependencias:** Spec 01 (MVP jugable). Usa `EXPLOSION_FRAMES`, `EXPLOSION_DURATION` y `drawFrame` de `assets/spritesheet.js`.
 - **Fecha:** 2026-06-05
 - **Objetivo (una frase):** Reemplazar la desaparición instantánea del bloque roto por una animación de explosión de 4 frames (150ms) que se reproduce de forma puramente visual, sin afectar colisiones ni añadir audio.
@@ -63,16 +63,16 @@ let explosions = [];
 
 ## Criterios de aceptación
 
-- [ ] Al romper un bloque se reproduce una animación de explosión en la posición del bloque.
-- [ ] La explosión usa `EXPLOSION_FRAMES[ color ]` del color del bloque roto (sin sprites nuevos).
-- [ ] La animación recorre los 4 frames en orden y termina en ~150ms (`EXPLOSION_DURATION`).
-- [ ] La explosión se dibuja en el mismo rect del bloque (72×36).
-- [ ] El bloque deja de colisionar al instante del golpe; la animación no causa rebotes ni doble colisión.
-- [ ] Romper varios bloques a la vez muestra varias explosiones independientes en paralelo.
-- [ ] Cada explosión se autoelimina al terminar; `explosions` no crece sin límite.
-- [ ] Reiniciar la partida vacía las explosiones (no quedan animaciones de la partida anterior).
-- [ ] No se reproduce ningún sonido.
-- [ ] Sin errores en consola durante una partida con muchas roturas.
+- [x] Al romper un bloque se reproduce una animación de explosión en la posición del bloque.
+- [x] La explosión usa `EXPLOSION_FRAMES[ color ]` del color del bloque roto (sin sprites nuevos).
+- [x] La animación recorre los 4 frames en orden y termina en ~150ms (`EXPLOSION_DURATION`).
+- [x] La explosión se dibuja en el mismo rect del bloque (72×36).
+- [x] El bloque deja de colisionar al instante del golpe; la animación no causa rebotes ni doble colisión.
+- [x] Romper varios bloques a la vez muestra varias explosiones independientes en paralelo.
+- [x] Cada explosión se autoelimina al terminar; `explosions` no crece sin límite.
+- [x] Reiniciar la partida vacía las explosiones (no quedan animaciones de la partida anterior).
+- [x] No se reproduce ningún sonido.
+- [x] Sin errores en consola durante una partida con muchas roturas.
 
 ## Decisiones tomadas y descartadas
 

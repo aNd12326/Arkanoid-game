@@ -191,6 +191,9 @@ function update( now ) {
     ball.y = paddle.y - ball.h; // evita re-colisión
   }
 
+  // Limpiar explosiones terminadas
+  explosions = explosions.filter( ( e ) => now - e.start < EXPLOSION_DURATION );
+
   // Colisión con bloques (un bloque por frame)
   for ( const b of blocks ) {
     if ( !b.alive ) continue;

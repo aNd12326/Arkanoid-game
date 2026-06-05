@@ -1,6 +1,6 @@
 # Spec 01 — MVP jugable de Arkanoid
 
-- **Estado:** Draft
+- **Estado:** aprovado
 - **Dependencias:** ninguna (usa `assets/spritesheet.js` y `assets/sounds/` ya existentes)
 - **Fecha:** 2026-06-05
 - **Objetivo (una frase):** Construir un Arkanoid jugable de una sola pantalla (canvas 800×600) con paddle controlable por mouse y teclado, bola con física predecible, una rejilla de 10×6 bloques rompibles, 3 vidas, puntuación de 10 pts por bloque y overlays de victoria/derrota.

@@ -62,6 +62,10 @@ function buildBlocks() {
   }
 }
 
+function update() {
+  // sin movimiento todavía (pasos posteriores)
+}
+
 function draw() {
   ctx.fillStyle = '#000';
   ctx.fillRect( 0, 0, W, H );
@@ -75,8 +79,14 @@ function draw() {
   drawSprite( ctx, 'ball', ball.x, ball.y, ball.w, ball.h );
 }
 
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame( loop );
+}
+
 buildBlocks();
 
 loadSpritesheet( () => {
-  draw();
+  loop();
 } );

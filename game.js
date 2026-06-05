@@ -191,6 +191,20 @@ function draw() {
 
   drawSprite( ctx, 'paddle', paddle.x, paddle.y, paddle.w, paddle.h );
   drawSprite( ctx, 'ball', ball.x, ball.y, ball.w, ball.h );
+
+  drawHUD();
+}
+
+function drawHUD() {
+  ctx.fillStyle = '#fff';
+  ctx.font = '20px monospace';
+  ctx.textBaseline = 'top';
+
+  ctx.textAlign = 'left';
+  ctx.fillText( 'Score: ' + game.score, 12, 12 );
+
+  ctx.textAlign = 'right';
+  ctx.fillText( 'Vidas: ' + game.lives, W - 12, 12 );
 }
 
 function loop() {

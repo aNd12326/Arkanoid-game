@@ -153,6 +153,22 @@ function update() {
     ball.vy = -BALL_SPEED * Math.cos( angle );
     ball.y = paddle.y - ball.h; // evita re-colisión
   }
+
+  // Colisión con bloques (un bloque por frame)
+  for ( const b of blocks ) {
+    if ( !b.alive ) continue;
+    if (
+      ball.x + ball.w >= b.x &&
+      ball.x <= b.x + b.w &&
+      ball.y + ball.h >= b.y &&
+      ball.y <= b.y + b.h
+    ) {
+      b.alive = false;
+      game.score += 10;
+      ball.vy = -ball.vy; // rebote vertical
+      break;
+    }
+  }
 }
 
 function draw() {

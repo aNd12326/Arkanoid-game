@@ -87,12 +87,32 @@ function launchBall() {
   game.state = 'playing';
 }
 
-canvas.addEventListener( 'mousedown', launchBall );
+function resetGame() {
+  game.state = 'ready';
+  game.score = 0;
+  game.lives = 3;
+  paddle.x = ( W - paddle.w ) / 2;
+  ball.stuck = true;
+  ball.vx = 0;
+  ball.vy = 0;
+  buildBlocks();
+}
+
+// Click/espacio: reinicia si terminó, si no lanza la bola
+function primaryAction() {
+  if ( game.state === 'won' || game.state === 'lost' ) {
+    resetGame();
+  } else {
+    launchBall();
+  }
+}
+
+canvas.addEventListener( 'mousedown', primaryAction );
 
 window.addEventListener( 'keydown', ( e ) => {
   if ( e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ) keys.left = true;
   if ( e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ) keys.right = true;
-  if ( e.key === ' ' ) { e.preventDefault(); launchBall(); }
+  if ( e.key === ' ' ) { e.preventDefault(); primaryAction(); }
 } );
 
 window.addEventListener( 'keyup', ( e ) => {
@@ -101,6 +121,9 @@ window.addEventListener( 'keyup', ( e ) => {
 } );
 
 function update() {
+  // Fin de partida: sin movimiento hasta reiniciar
+  if ( game.state === 'won' || game.state === 'lost' ) return;
+
   // Teclado mueve el paddle; mouse lo movió ya en su evento.
   // Última entrada gana por frame.
   if ( keys.left ) paddle.x -= paddle.speed;
@@ -124,6 +147,7 @@ function update() {
     ball.stuck = true;
     ball.vx = 0;
     ball.vy = 0;
+    if ( game.lives <= 0 ) game.state = 'lost';
     return;
   }
 
@@ -175,6 +199,7 @@ function update() {
       b.alive = false;
       game.score += 10;
       ball.vy = -ball.vy; // rebote vertical
+      if ( blocks.every( ( bl ) => !bl.alive ) ) game.state = 'won';
       break;
     }
   }
@@ -193,6 +218,25 @@ function draw() {
   drawSprite( ctx, 'ball', ball.x, ball.y, ball.w, ball.h );
 
   drawHUD();
+
+  if ( game.state === 'won' || game.state === 'lost' ) drawOverlay();
+}
+
+function drawOverlay() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+  ctx.fillRect( 0, 0, W, H );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.font = '48px monospace';
+  const msg = game.state === 'won' ? '¡Ganaste!' : 'Game Over';
+  ctx.fillText( msg, W / 2, H / 2 - 40 );
+
+  ctx.font = '20px monospace';
+  ctx.fillText( 'Score: ' + game.score, W / 2, H / 2 + 10 );
+  ctx.fillText( 'Click o Espacio para reiniciar', W / 2, H / 2 + 50 );
 }
 
 function drawHUD() {

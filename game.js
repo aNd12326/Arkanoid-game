@@ -62,8 +62,37 @@ function buildBlocks() {
   }
 }
 
+// --- Entrada ---
+const keys = { left: false, right: false };
+
+function clampPaddle() {
+  if ( paddle.x < 0 ) paddle.x = 0;
+  if ( paddle.x > W - paddle.w ) paddle.x = W - paddle.w;
+}
+
+canvas.addEventListener( 'mousemove', ( e ) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  paddle.x = mx - paddle.w / 2;   // centra paddle en cursor
+  clampPaddle();
+} );
+
+window.addEventListener( 'keydown', ( e ) => {
+  if ( e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ) keys.left = true;
+  if ( e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ) keys.right = true;
+} );
+
+window.addEventListener( 'keyup', ( e ) => {
+  if ( e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ) keys.left = false;
+  if ( e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ) keys.right = false;
+} );
+
 function update() {
-  // sin movimiento todavía (pasos posteriores)
+  // Teclado mueve el paddle; mouse lo movió ya en su evento.
+  // Última entrada gana por frame.
+  if ( keys.left ) paddle.x -= paddle.speed;
+  if ( keys.right ) paddle.x += paddle.speed;
+  clampPaddle();
 }
 
 function draw() {

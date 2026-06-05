@@ -222,6 +222,11 @@ function draw( now ) {
     drawSprite( ctx, 'block_' + b.color, b.x, b.y, b.w, b.h );
   }
 
+  for ( const e of explosions ) {
+    const frame = Math.min( Math.floor( ( now - e.start ) / ( EXPLOSION_DURATION / 4 ) ), 3 );
+    drawFrame( ctx, EXPLOSION_FRAMES[ e.color ][ frame ], e.x, e.y, e.w, e.h );
+  }
+
   drawSprite( ctx, 'paddle', paddle.x, paddle.y, paddle.w, paddle.h );
   drawSprite( ctx, 'ball', ball.x, ball.y, ball.w, ball.h );
 

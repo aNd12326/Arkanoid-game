@@ -132,6 +132,27 @@ function update() {
     ball.y = 0;
     ball.vy = -ball.vy;
   }
+
+  // Rebote en paddle: ángulo por punto de impacto
+  if (
+    ball.vy > 0 &&
+    ball.y + ball.h >= paddle.y &&
+    ball.y + ball.h <= paddle.y + paddle.h &&
+    ball.x + ball.w >= paddle.x &&
+    ball.x <= paddle.x + paddle.w
+  ) {
+    const ballCenter = ball.x + ball.w / 2;
+    const paddleCenter = paddle.x + paddle.w / 2;
+    let hit = ( ballCenter - paddleCenter ) / ( paddle.w / 2 ); // [-1, 1]
+    if ( hit < -1 ) hit = -1;
+    if ( hit > 1 ) hit = 1;
+
+    const MAX_ANGLE = Math.PI / 3; // 60° desde la vertical
+    const angle = hit * MAX_ANGLE;
+    ball.vx = BALL_SPEED * Math.sin( angle );
+    ball.vy = -BALL_SPEED * Math.cos( angle );
+    ball.y = paddle.y - ball.h; // evita re-colisión
+  }
 }
 
 function draw() {

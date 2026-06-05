@@ -203,6 +203,7 @@ function update() {
       b.alive = false;
       game.score += 10;
       ball.vy = -ball.vy; // rebote vertical
+      explosions.push( { color: b.color, x: b.x, y: b.y, w: b.w, h: b.h, start: performance.now() } );
       if ( blocks.every( ( bl ) => !bl.alive ) ) game.state = 'won';
       break;
     }

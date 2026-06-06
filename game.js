@@ -125,6 +125,7 @@ function resetGame() {
   game.state = 'ready';
   game.score = 0;
   game.lives = 3;
+  game.level = 0;
   paddle.x = ( W - paddle.w ) / 2;
   ball.stuck = true;
   ball.vx = 0;

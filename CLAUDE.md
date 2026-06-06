@@ -4,36 +4,48 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A browser Arkanoid/Breakout game built with plain HTML, CSS, and JavaScript — **zero dependencies**. Per `README.md`, the game itself is not yet implemented; only assets and a spritesheet helper exist so far. New gameplay code is expected to use the Canvas 2D API (the spritesheet helper is canvas-based) and to add no build step, package manager, or framework.
+Browser Arkanoid/Breakout game — plain HTML, CSS, JavaScript, **zero dependencies**. Canvas 2D API, no build step, no package manager, no framework.
 
 ## Current state
 
-- No `index.html`, no game loop, no `specs/` folder yet — these are still to be created.
-- Existing code: `assets/spritesheet.js` only.
-- There is no build, lint, or test tooling. To run, open the eventual `index.html` directly in a browser (e.g. `xdg-open index.html`) or serve statically (`python3 -m http.server`). Do not introduce npm/bundlers unless asked.
+| File | Status |
+|------|--------|
+| `index.html` | Exists — main entry point |
+| `style.css` | Exists — layout/styles |
+| `game.js` | Exists — full game loop, 3 levels, physics, scoring |
+| `assets/spritesheet.js` | Exists — rendering layer |
 
-## Spec-driven workflow (important)
+**Specs implemented:**
+- `specs/01-mvp-jugable.md` — Estado: `aprovado` (MVP jugable, canvas 800×600, paddle, bola, 10×6 bloques, 3 vidas, score)
+- `specs/02-animacion-destruccion-bloques.md` — Estado: `Implementado` (animación explosión 4 frames al romper bloque)
+- `specs/03-sonidos-y-niveles.md` — Estado: `Approved` (pendiente implementar: sonidos + 3 niveles con velocidad creciente)
 
-This repo is configured for a two-phase spec-driven method via skills in `.agents/skills/` (`skills-lock.json` pins them from `Klerith/fernando-skills`). Respect this flow for any sizeable feature:
+To run: `xdg-open index.html` or `python3 -m http.server`.
 
-1. `/spec <description>` — designs a spec section by section, asking clarifying questions first. **Writes no code.** Output saved to `specs/NN-slug.md` in `Draft` state. The spec template is `.agents/skills/spec/template.md`.
-2. `/spec-impl <NN-slug>` — implements an **approved** spec. It refuses to proceed unless the spec's status line means "Approved" (any language). It then creates and switches to a git branch `spec-NN-slug`, and implements **one plan step at a time, pausing for diff review** after each.
+## Spec-driven workflow
 
-Key constraints baked into these skills:
-- Spec status is advanced to `Approved` / `Implemented` **by the human, not the agent**.
-- During `/spec`, never write code; during `/spec-impl`, implement exactly what the spec says — surface disagreements as observations, don't silently change behavior.
-- Replies follow the language of the initial prompt (README is in Spanish — expect Spanish).
-- Note: this repo is currently **not** a git repo; `/spec-impl`'s branch steps require `git init` first.
+Two-phase method via skills in `.agents/skills/` (`skills-lock.json` pins them):
+
+1. `/spec <description>` — Diseña spec sección a sección, hace preguntas primero. **No escribe código.** Guarda en `specs/NN-slug.md` en estado `Draft`. Template: `.agents/skills/spec/template.md`.
+2. `/spec-impl <NN-slug>` — Implementa spec **aprobado**. Rechaza si estado no significa "Approved". Crea branch `spec-NN-slug`, implementa **un paso a la vez pausando para review del diff**.
+
+Constraints:
+- Estado avanza a `Approved` / `Implemented` **el humano, no el agente**.
+- `/spec`: nunca escribir código. `/spec-impl`: implementar exactamente lo que dice el spec — expresar desacuerdos como observaciones, no cambiar silenciosamente.
+- Replies en el idioma del prompt inicial (README en español → esperar español).
 
 ## Assets and rendering
 
-`assets/spritesheet.js` is the rendering layer over `assets/spritesheet-breakout.png`. Load it via `<script>` (it defines globals, not modules):
+`assets/spritesheet.js` define globals (cargar via `<script>`, no módulos):
 
-- `loadSpritesheet(cb)` — async loads the PNG into an offscreen canvas, then fires `cb` (and any queued callbacks). Call before drawing; all draw fns no-op until loaded.
-- `drawSprite(ctx, name, x, y, w, h)` — `name` is a `SPRITES` key (`paddle`, `ball`) or `block_<color>` (e.g. `block_red`) resolving into `SPRITES.blocks`.
-- `drawFrame(ctx, frame, x, y, w, h)` — draws an arbitrary `{sx,sy,sw,sh}` rect; used for animations.
-- `EXPLOSION_FRAMES` (per block color, 4 frames each) + `EXPLOSION_DURATION` (150ms) drive block-break animations.
+- `loadSpritesheet(cb)` — carga async el PNG, dispara `cb`. Llamar antes de dibujar; todas las fn no-op hasta cargar.
+- `drawSprite(ctx, name, x, y, w, h)` — `name` es key de `SPRITES` (`paddle`, `ball`) o `block_<color>` (ej. `block_red`).
+- `drawFrame(ctx, frame, x, y, w, h)` — dibuja rect arbitrario `{sx,sy,sw,sh}`; usado para animaciones.
+- `EXPLOSION_FRAMES` (por color, 4 frames) + `EXPLOSION_DURATION` (150ms) — animación ruptura bloque.
 
-Block colors available: `gray, red, yellow, cyan, magenta, hotpink, green`. Sounds in `assets/sounds/`: `ball-bounce.mp3`, `break-sound.mp3`.
+Colores disponibles: `gray, red, yellow, cyan, magenta, hotpink, green`.  
+Sonidos en `assets/sounds/`: `ball-bounce.mp3`, `break-sound.mp3`.
 
-Code style in the existing JS: 2-space indent, spaces inside parens (`fn( arg )`), single quotes.
+## Code style
+
+2-space indent, spaces inside parens (`fn( arg )`), single quotes. Seguir convenciones de `game.js`.

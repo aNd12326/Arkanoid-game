@@ -157,6 +157,11 @@ function primaryAction() {
 
 canvas.addEventListener( 'mousedown', primaryAction );
 
+document.getElementById( 'btn-mute' ).addEventListener( 'click', () => {
+  muted = !muted;
+  document.getElementById( 'btn-mute' ).textContent = muted ? '🔇 Mute' : '🔊 Sonido';
+} );
+
 window.addEventListener( 'keydown', ( e ) => {
   if ( e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A' ) keys.left = true;
   if ( e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D' ) keys.right = true;

@@ -311,6 +311,9 @@ function drawHUD() {
   ctx.textAlign = 'left';
   ctx.fillText( 'Score: ' + game.score, 12, 12 );
 
+  ctx.textAlign = 'center';
+  ctx.fillText( 'Nivel: ' + ( game.level + 1 ), W / 2, 12 );
+
   // Vidas como sprites de bola, alineadas a la derecha
   const ICON = 18;
   const ICON_GAP = 6;

@@ -99,13 +99,12 @@ canvas.addEventListener( 'mousemove', ( e ) => {
   clampPaddle();
 } );
 
-const BALL_SPEED = 5;
-
 function launchBall() {
   if ( !ball.stuck ) return;
+  const speed = LEVELS[ game.level ].speed;
   ball.stuck = false;
-  ball.vx = 3;
-  ball.vy = -BALL_SPEED;
+  ball.vx = speed * 0.6;
+  ball.vy = -speed;
   game.state = 'playing';
 }
 
@@ -205,8 +204,9 @@ function update( now ) {
 
     const MAX_ANGLE = Math.PI / 3; // 60° desde la vertical
     const angle = hit * MAX_ANGLE;
-    ball.vx = BALL_SPEED * Math.sin( angle );
-    ball.vy = -BALL_SPEED * Math.cos( angle );
+    const speed = LEVELS[ game.level ].speed;
+    ball.vx = speed * Math.sin( angle );
+    ball.vy = -speed * Math.cos( angle );
     ball.y = paddle.y - ball.h; // evita re-colisión
   }
 

@@ -5,22 +5,39 @@ const W = canvas.width;
 const H = canvas.height;
 
 // --- Rejilla ---
-const COLS = 10;
-const ROWS = 6;
 const BLOCK_W = 72;
 const BLOCK_H = 36;
 const GAP = 4;
 const GRID_TOP = 60;
-const GRID_LEFT = ( W - ( COLS * BLOCK_W + ( COLS - 1 ) * GAP ) ) / 2;
 
-// 6 colores, uno por fila (claves de SPRITES.blocks)
-const colorByRow = [ 'red', 'hotpink', 'yellow', 'green', 'cyan', 'magenta' ];
+// --- Niveles ---
+const LEVELS = [
+  {
+    speed: 4,
+    rows: 4,
+    cols: 10,
+    colorByRow: [ 'red', 'yellow', 'green', 'cyan' ],
+  },
+  {
+    speed: 5,
+    rows: 5,
+    cols: 10,
+    colorByRow: [ 'magenta', 'red', 'yellow', 'green', 'cyan' ],
+  },
+  {
+    speed: 6,
+    rows: 6,
+    cols: 10,
+    colorByRow: [ 'hotpink', 'magenta', 'red', 'yellow', 'green', 'cyan' ],
+  },
+];
 
 // --- Estado global ---
 const game = {
-  state: 'ready',   // 'ready' | 'playing' | 'won' | 'lost'
+  state: 'ready',   // 'ready' | 'playing' | 'level_complete' | 'won' | 'lost'
   score: 0,
   lives: 3,
+  level: 0,
 };
 
 // --- Paddle ---
@@ -50,15 +67,17 @@ let blocks = [];
 let explosions = [];
 
 function buildBlocks() {
+  const lvl = LEVELS[ game.level ];
+  const gridLeft = ( W - ( lvl.cols * BLOCK_W + ( lvl.cols - 1 ) * GAP ) ) / 2;
   blocks = [];
-  for ( let row = 0; row < ROWS; row++ ) {
-    for ( let col = 0; col < COLS; col++ ) {
+  for ( let row = 0; row < lvl.rows; row++ ) {
+    for ( let col = 0; col < lvl.cols; col++ ) {
       blocks.push( {
-        x: GRID_LEFT + col * ( BLOCK_W + GAP ),
+        x: gridLeft + col * ( BLOCK_W + GAP ),
         y: GRID_TOP + row * ( BLOCK_H + GAP ),
         w: BLOCK_W,
         h: BLOCK_H,
-        color: colorByRow[ row ],
+        color: lvl.colorByRow[ row ],
         alive: true,
       } );
     }

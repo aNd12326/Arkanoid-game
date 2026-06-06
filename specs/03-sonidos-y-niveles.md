@@ -1,6 +1,6 @@
 # Spec 03 — Sonidos y niveles de juego
 
-- **Estado:** Draft
+- **Estado:** Approved
 - **Dependencias:** Spec 01 (MVP jugable), Spec 02 (animación destrucción bloques)
 - **Fecha:** 2026-06-05
 - **Objetivo (una frase):** Añadir efectos de sonido (rebote y ruptura) con botón mute HTML,

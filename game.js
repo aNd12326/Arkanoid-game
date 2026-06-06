@@ -40,6 +40,19 @@ const game = {
   level: 0,
 };
 
+// --- Audio ---
+const sounds = {
+  bounce: new Audio( 'assets/sounds/ball-bounce.mp3' ),
+  break:  new Audio( 'assets/sounds/break-sound.mp3' ),
+};
+let muted = false;
+
+function playSound( key ) {
+  if ( muted ) return;
+  sounds[ key ].currentTime = 0;
+  sounds[ key ].play();
+}
+
 // --- Paddle ---
 const paddle = {
   x: ( W - 162 ) / 2,
@@ -190,15 +203,18 @@ function update( now ) {
   if ( ball.x <= 0 ) {
     ball.x = 0;
     ball.vx = -ball.vx;
+    playSound( 'bounce' );
   }
   if ( ball.x + ball.w >= W ) {
     ball.x = W - ball.w;
     ball.vx = -ball.vx;
+    playSound( 'bounce' );
   }
   // Rebote techo
   if ( ball.y <= 0 ) {
     ball.y = 0;
     ball.vy = -ball.vy;
+    playSound( 'bounce' );
   }
 
   // Rebote en paddle: ángulo por punto de impacto
@@ -221,6 +237,7 @@ function update( now ) {
     ball.vx = speed * Math.sin( angle );
     ball.vy = -speed * Math.cos( angle );
     ball.y = paddle.y - ball.h; // evita re-colisión
+    playSound( 'bounce' );
   }
 
   // Limpiar explosiones terminadas
@@ -238,6 +255,7 @@ function update( now ) {
       b.alive = false;
       game.score += 10;
       ball.vy = -ball.vy; // rebote vertical
+      playSound( 'break' );
       explosions.push( { color: b.color, x: b.x, y: b.y, w: b.w, h: b.h, start: now } );
       if ( blocks.every( ( bl ) => !bl.alive ) ) {
         game.state = game.level < 2 ? 'level_complete' : 'won';

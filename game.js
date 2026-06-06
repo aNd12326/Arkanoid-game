@@ -120,10 +120,23 @@ function resetGame() {
   explosions = [];
 }
 
-// Click/espacio: reinicia si terminó, si no lanza la bola
+function advanceLevel() {
+  game.level++;
+  game.state = 'ready';
+  paddle.x = ( W - paddle.w ) / 2;
+  ball.stuck = true;
+  ball.vx = 0;
+  ball.vy = 0;
+  buildBlocks();
+  explosions = [];
+}
+
+// Click/espacio: reinicia si terminó, avanza nivel si completado, si no lanza la bola
 function primaryAction() {
   if ( game.state === 'won' || game.state === 'lost' ) {
     resetGame();
+  } else if ( game.state === 'level_complete' ) {
+    advanceLevel();
   } else {
     launchBall();
   }
@@ -254,6 +267,7 @@ function draw( now ) {
   drawHUD();
 
   if ( game.state === 'won' || game.state === 'lost' ) drawOverlay();
+  if ( game.state === 'level_complete' ) drawLevelCompleteOverlay();
 }
 
 function drawOverlay() {
@@ -271,6 +285,22 @@ function drawOverlay() {
   ctx.font = '20px monospace';
   ctx.fillText( 'Score: ' + game.score, W / 2, H / 2 + 10 );
   ctx.fillText( 'Click o Espacio para reiniciar', W / 2, H / 2 + 50 );
+}
+
+function drawLevelCompleteOverlay() {
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+  ctx.fillRect( 0, 0, W, H );
+
+  ctx.fillStyle = '#fff';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  ctx.font = '48px monospace';
+  ctx.fillText( 'Nivel ' + ( game.level + 1 ) + ' completado', W / 2, H / 2 - 40 );
+
+  ctx.font = '20px monospace';
+  ctx.fillText( 'Score: ' + game.score, W / 2, H / 2 + 10 );
+  ctx.fillText( 'Click o Espacio para continuar', W / 2, H / 2 + 50 );
 }
 
 function drawHUD() {

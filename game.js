@@ -143,8 +143,8 @@ window.addEventListener( 'keyup', ( e ) => {
 } );
 
 function update( now ) {
-  // Fin de partida: sin movimiento hasta reiniciar
-  if ( game.state === 'won' || game.state === 'lost' ) return;
+  // Fin de partida o transición: sin movimiento hasta continuar/reiniciar
+  if ( game.state === 'won' || game.state === 'lost' || game.state === 'level_complete' ) return;
 
   // Teclado mueve el paddle; mouse lo movió ya en su evento.
   // Última entrada gana por frame.
@@ -226,7 +226,9 @@ function update( now ) {
       game.score += 10;
       ball.vy = -ball.vy; // rebote vertical
       explosions.push( { color: b.color, x: b.x, y: b.y, w: b.w, h: b.h, start: now } );
-      if ( blocks.every( ( bl ) => !bl.alive ) ) game.state = 'won';
+      if ( blocks.every( ( bl ) => !bl.alive ) ) {
+        game.state = game.level < 2 ? 'level_complete' : 'won';
+      }
       break;
     }
   }
